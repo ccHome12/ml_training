@@ -7,7 +7,10 @@ router = APIRouter(
     tags=["Results"]
 )
 
-RESULT_FILE = "results/predictions.csv"
+# RESULT_FILE = "results/predictions.csv"
+from pathlib import Path
+
+RESULT_FILE = Path(__file__).resolve().parent.parent / "results" / "predictions.csv"
 
 
 @router.get("/summary")
