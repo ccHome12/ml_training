@@ -14,7 +14,6 @@ venv/
 ssh-key-*.pub
 
 # Generated files and user uploads
-backend/results/
 backend/uploads/
 
 # Logs
