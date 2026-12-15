@@ -7,7 +7,10 @@ import pandas as pd
 from .cleaner import DataCleaner   # Import your DataCleaner class
 from .progress import update_progress
 
+from pathlib import Path
 
+BASE_DIR = Path(__file__).resolve().parent.parent
+MODEL_DIR = BASE_DIR / "models"
 
 
 class VaccinationFeatureEngineer:
@@ -239,34 +242,49 @@ class VaccinationPredictor:
         # LOAD PREPROCESSING PIPELINE
         # ==========================================================
 
-        self.pipeline = joblib.load(
-            "models/pipeline.joblib"
-        )
+        # self.pipeline = joblib.load(
+        #     "models/pipeline.joblib"
+        # )
 
-        # ==========================================================
-        # LOAD TRAINED MODELS
-        # ==========================================================
+        # # ==========================================================
+        # # LOAD TRAINED MODELS
+        # # ==========================================================
 
-        self.iforest = joblib.load(
-            "models/isolation_forest.joblib"
-        )
+        # self.iforest = joblib.load(
+        #     "models/isolation_forest.joblib"
+        # )
 
-        self.lof = joblib.load(
-            "models/lof.joblib"
-        )
+        # self.lof = joblib.load(
+        #     "models/lof.joblib"
+        # )
 
-        self.ocsvm = joblib.load(
-            "models/oneclass_svm.joblib"
-        )
+        # self.ocsvm = joblib.load(
+        #     "models/oneclass_svm.joblib"
+        # )
 
 
-        self.kmeans = joblib.load(
-            "models/kmeans.joblib"
-        )
+        # self.kmeans = joblib.load(
+        #     "models/kmeans.joblib"
+        # )
 
-        self.kmeans_threshold = joblib.load(
-            "models/kmeans_threshold.joblib"
-        )
+        # self.kmeans_threshold = joblib.load(
+        #     "models/kmeans_threshold.joblib"
+        # )
+
+        self.pipeline = joblib.load(MODEL_DIR / "pipeline.joblib")
+
+        self.iforest = joblib.load(MODEL_DIR / "isolation_forest.joblib")
+
+        self.lof = joblib.load(MODEL_DIR / "lof.joblib")
+
+        self.ocsvm = joblib.load(MODEL_DIR / "oneclass_svm.joblib")
+
+        self.kmeans = joblib.load(MODEL_DIR / "kmeans.joblib")
+
+        self.kmeans_threshold = joblib.load(MODEL_DIR / "kmeans_threshold.joblib")
+
+
+
 
         # ==========================================================
         # FEATURE ENGINEER
